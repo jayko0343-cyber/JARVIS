@@ -83,6 +83,20 @@ jobs:
       - name: Build production frontend
         run: npm run build
 
+      - name: Normalize Electron Builder config for Windows CI
+        shell: pwsh
+        run: |
+          @'
+          const fs = require("fs");
+          const file = "package.json";
+          const pkg = JSON.parse(fs.readFileSync(file, "utf8"));
+          pkg.build = pkg.build || {};
+          pkg.build.win = null;
+          pkg.build.target = [{ target: "nsis", arch: ["x64"] }];
+          pkg.build.artifactName = "JARVIS-Setup.exe";
+          fs.writeFileSync(file, JSON.stringify(pkg, null, 2) + "\n");
+          '@ | node -
+
       - name: Build Windows NSIS installer
         run: npx electron-builder --x64
 
