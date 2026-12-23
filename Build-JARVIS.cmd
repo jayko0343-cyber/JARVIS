@@ -42,3 +42,4 @@ if exist release\JARVIS-Setup.exe (
 echo [8/8] Build completed. Run scripts\Smoke-Test-Installer.ps1 on a clean Windows VM.
 echo IMPORTANT: The installer is not production-approved until clean-machine tests pass.
 exit /b 0
+
