@@ -1,0 +1,25 @@
+THIRD-PARTY NOTICES — J.A.R.V.I.S. 2.1.0
+
+Runtime/source dependencies (verify exact package license metadata during release):
+- Electron — MIT
+- React / React DOM — MIT
+- Vite — MIT
+- TypeScript — Apache-2.0
+- Three.js — MIT
+- Lucide React — ISC
+- FastAPI — MIT
+- Uvicorn — BSD-3-Clause
+- HTTPX — BSD-3-Clause
+- psutil — BSD-3-Clause
+- Pydantic — MIT
+- PyInstaller — GPL-2.0-or-later with bootloader exception; verify PyInstaller's current distribution terms for the selected packaging method.
+- pycaw — MIT (Windows-only optional dependency)
+- comtypes — MIT (Windows-only optional dependency)
+- DejaVu Fonts — Bitstream Vera / DejaVu license; full license text is bundled in resources/fonts/DEJAVU-FONT-LICENSE.txt where available.
+
+External services/assets:
+- Ollama is installed separately and is not bundled.
+- Qwen model weights are downloaded separately by the user through Ollama; review the selected model's license before redistribution.
+- Open-Meteo is queried for weather; consult its terms and attribution requirements before public commercial distribution.
+
+This file is an inventory aid, not legal advice. Include the exact license texts and dependency notices from the final resolved build in any public release. Do not redistribute third-party models, voices, or fonts unless their terms permit it.
