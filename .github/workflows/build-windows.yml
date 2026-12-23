@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'JARVIS-Source-Code-2.2.0.zip'
+      - '.github/workflows/build-windows.yml'
   workflow_dispatch:
     inputs:
       run_installer_smoke_test:
@@ -78,8 +79,11 @@ jobs:
         working-directory: JARVIS/backend
         run: pyinstaller --noconfirm jarvis_backend.spec
 
+      - name: Build production frontend
+        run: npm run build
+
       - name: Build Windows NSIS installer
-        run: npm run dist:win
+        run: npx electron-builder --x64
 
       - name: Verify installer and create SHA256
         shell: pwsh
