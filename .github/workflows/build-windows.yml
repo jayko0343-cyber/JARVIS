@@ -5,6 +5,7 @@ on:
     paths:
       - 'JARVIS-Source-Code-2.2.0.zip'
       - '.github/workflows/build-windows.yml'
+      - 'Build-JARVIS.cmd'
   workflow_dispatch:
     inputs:
       run_installer_smoke_test:
