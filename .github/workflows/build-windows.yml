@@ -107,7 +107,12 @@ jobs:
           if (!(Test-Path $installer)) { throw 'Installer not found' }
           $hash = (Get-FileHash $installer -Algorithm SHA256).Hash.ToLowerInvariant()
           "$hash  JARVIS-Setup.exe" | Out-File -FilePath 'release/JARVIS-Setup.sha256' -Encoding ascii
-          Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value "## JARVIS Windows x64 build"`n          Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value ""`n          Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value "- Installer: $installer"`n          Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value "- SHA256: $hash"
+          Set-Content -Path $env:GITHUB_STEP_SUMMARY -Value @(
+            "## JARVIS Windows x64 build"
+            ""
+            "- Installer: $installer"
+            "- SHA256: $hash"
+          )
 
       - name: Smoke-test installed application (optional)
         if: ${{ inputs.run_installer_smoke_test == true }}
