@@ -43,3 +43,4 @@ echo [8/8] Build completed. Run scripts\Smoke-Test-Installer.ps1 on a clean Wind
 echo IMPORTANT: The installer is not production-approved until clean-machine tests pass.
 exit /b 0
 
+
